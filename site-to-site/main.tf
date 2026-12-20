@@ -9,14 +9,14 @@ resource "aws_key_pair" "default" {
 }
 
 
-data "aws_ssm_parameter" "amazon_linux_2" {
-  name = "/aws/service/ami-amazon-linux-latest/amzn-ami-hvm-x86_64-gp2"
+data "aws_ssm_parameter" "amazon_linux_2023" {
+  name = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
 }
 
 
 resource "aws_instance" "public" {
   subnet_id     = aws_subnet.public_us_east_1a.id
-  ami           = data.aws_ssm_parameter.amazon_linux_2.value
+  ami           = data.aws_ssm_parameter.amazon_linux_2023.value
   instance_type = "t3.micro"
 
   vpc_security_group_ids = [
@@ -32,7 +32,7 @@ resource "aws_instance" "public" {
 
 resource "aws_instance" "private" {
   subnet_id     = aws_subnet.private_us_east_1a.id
-  ami           = data.aws_ssm_parameter.amazon_linux_2.value
+  ami           = data.aws_ssm_parameter.amazon_linux_2023.value
   instance_type = "t3.micro"
 
   vpc_security_group_ids = [

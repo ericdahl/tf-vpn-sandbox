@@ -1,6 +1,6 @@
 resource "aws_instance" "vpc_10_222_0_0_private" {
   subnet_id     = aws_subnet.vpc_10_222_0_0_private_us_east_1a.id
-  ami           = data.aws_ssm_parameter.amazon_linux_2.value
+  ami           = data.aws_ssm_parameter.amazon_linux_2023.value
   instance_type = "t3.small"
 
   vpc_security_group_ids = [
