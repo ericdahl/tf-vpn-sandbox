@@ -1,5 +1,5 @@
 variable "admin_cidrs" {
-  type    = list
+  type    = list(any)
   default = []
 }
 
